@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St Pete Beach Suites — Guest Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; padding: 16px; max-width: 720px; margin: 0 auto; }
+.hero { background: linear-gradient(135deg, #185FA5, #0F6E56); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; color: white; text-align: center; }
+.hero h1 { font-size: 26px; font-weight: 600; margin-bottom: 4px; }
+.hero p { font-size: 14px; opacity: 0.85; }
+.hero .phone { font-size: 17px; font-weight: 500; margin-top: 10px; }
+.lang-toggle { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+.lang-btn { padding: 8px 24px; border-radius: 8px; border: 1px solid #ccc; background: white; color: #333; cursor: pointer; font-size: 15px; }
+.lang-btn.active { background: #185FA5; color: white; border-color: #185FA5; }
+.section { background: white; border: 1px solid #e5e5e0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.section-title i { font-size: 20px; color: #185FA5; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-card { background: #f5f5f0; border-radius: 8px; padding: 1rem; }
+.info-card .label { font-size: 12px; color: #666; margin-bottom: 4px; }
+.info-card .value { font-size: 16px; font-weight: 600; }
+.info-card .sub { font-size: 12px; color: #666; margin-top: 4px; line-height: 1.4; }
+.rule-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0ec; font-size: 14px; align-items: flex-start; line-height: 1.5; }
+.rule-item:last-child { border-bottom: none; }
+.rule-item i { color: #0F6E56; font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+.warn-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0ec; font-size: 14px; align-items: flex-start; line-height: 1.5; }
+.warn-item:last-child { border-bottom: none; }
+.warn-item i { color: #854F0B; font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+.tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab { padding: 7px 14px; border-radius: 8px; border: 1px solid #ddd; background: white; color: #666; cursor: pointer; font-size: 13px; }
+.tab.active { background: #0F6E56; color: white; border-color: #0F6E56; }
+.rest-section { display: none; }
+.rest-section.active { display: block; }
+.rest-card { border: 1px solid #e5e5e0; border-radius: 8px; padding: 1rem; margin-bottom: 8px; background: white; }
+.rest-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.rest-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.badge { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+.badge-blue { background: #E6F1FB; color: #0C447C; }
+.badge-green { background: #EAF3DE; color: #3B6D11; }
+.badge-amber { background: #FAEEDA; color: #854F0B; }
+.badge-pink { background: #FBEAF0; color: #72243E; }
+.rest-desc { font-size: 13px; color: #555; line-height: 1.5; }
+.rest-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #185FA5; margin-top: 8px; text-decoration: none; }
+.rest-link:hover { text-decoration: underline; }
+.note { background: #E6F1FB; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #0C447C; margin-top: 10px; }
+.warn-note { background: #FAEEDA; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #854F0B; margin-top: 10px; }
+.danger-note { background: #FCEBEB; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #791F1F; margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.wifi-box { background: #E1F5EE; border-radius: 12px; padding: 1.25rem; display: flex; align-items: center; gap: 16px; margin-bottom: 1rem; }
+.wifi-icon { font-size: 32px; color: #0F6E56; flex-shrink: 0; }
+.wifi-label { font-size: 12px; color: #085041; margin-bottom: 2px; }
+.wifi-name { font-size: 15px; font-weight: 600; color: #04342C; }
+.wifi-pass { font-size: 13px; color: #085041; margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wifi-pass span { background: white; border-radius: 6px; padding: 3px 10px; font-family: monospace; font-size: 14px; color: #04342C; border: 1px solid #9FE1CB; letter-spacing: 1px; }
+.park-grid { display: grid; gap: 8px; }
+.park-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 8px; background: #f5f5f0; font-size: 14px; gap: 12px; }
+.park-item .park-label { color: #555; }
+.park-item .park-val { font-weight: 600; color: #0F6E56; white-space: nowrap; }
+.amenity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.amenity-card { background: #f5f5f0; border-radius: 8px; padding: 12px; }
+.amenity-card .a-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.amenity-card .a-title i { color: #185FA5; font-size: 16px; }
+.amenity-card .a-item { font-size: 12px; color: #555; padding: 3px 0; border-bottom: 1px solid #e8e8e3; line-height: 1.4; }
+.amenity-card .a-item:last-child { border-bottom: none; }
+.pool-card { background: #f5f5f0; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+.pool-card .p-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.pool-card .p-name i { color: #185FA5; font-size: 16px; }
+.pool-card .p-desc { font-size: 13px; color: #555; }
+.pet-grid { display: grid; gap: 8px; }
+.pet-row { display: flex; justify-content: space-between; padding: 8px 12px; background: #f5f5f0; border-radius: 8px; font-size: 13px; gap: 12px; }
+.pet-row .pr-label { color: #555; }
+.pet-row .pr-val { font-weight: 600; color: #185FA5; white-space: nowrap; }
+@media (max-width: 480px) {
+  .info-grid { grid-template-columns: 1fr; }
+  .amenity-grid { grid-template-columns: 1fr; }
+  .tabs { gap: 3px; }
+  .tab { font-size: 12px; padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🌴 St Pete Beach Suites</h1>
+  <p>Your complete guest guide · Guía completa para huéspedes</p>
+  <div class="phone"><i class="ti ti-phone"></i> (727) 360-7233</div>
+</div>
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">🇺🇸 English</button>
+  <button class="lang-btn" onclick="setLang('es')">🇪🇸 Español</button>
+</div>
+
+<!-- ENGLISH -->
+<div id="en">
+  <div class="wifi-box">
+    <i class="ti ti-wifi wifi-icon"></i>
+    <div>
+      <div class="wifi-label">WiFi Network</div>
+      <div class="wifi-name">St. Pete Beach Suite</div>
+      <div class="wifi-pass">Password: <span>stpete01</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-clock"></i> Check-in & Check-out</div>
+    <div class="info-grid">
+      <div class="info-card"><div class="label">Check-in</div><div class="value">4:00 PM</div><div class="sub">Early before 1 PM: $75 fee (subject to availability)</div></div>
+      <div class="info-card"><div class="label">Check-out</div><div class="value">11:00 AM</div><div class="sub">Late after 12 PM: $75 until 4 PM (subject to availability)</div></div>
+    </div>
+    <div class="note">Fees may vary during high season and holidays.</div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-car"></i> Parking Policy</div>
+    <div class="park-grid">
+      <div class="park-item"><span class="park-label">Standard reservation (1 vehicle)</span><span class="park-val">Free</span></div>
+      <div class="park-item"><span class="park-label">Additional vehicles</span><span class="park-val">$25 / night</span></div>
+      <div class="park-item"><span class="park-label">Additional vehicles — busy weekends</span><span class="park-val">$40 / night</span></div>
+      <div class="park-item"><span class="park-label">Beach House (up to 2 vehicles)</span><span class="park-val">Free</span></div>
+    </div>
+    <div class="warn-note">Busy weekend rates subject to change. Please confirm at check-in.</div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-key"></i> Keys</div>
+    <div class="rule-item"><i class="ti ti-alert-circle"></i><span>Lost key replacement fee: <strong>$40</strong></span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-moon"></i> Quiet Hours & Smoking</div>
+    <div class="rule-item"><i class="ti ti-volume-off"></i><span>Quiet hours: <strong>10:00 PM – 7:00 AM</strong> daily. Please respect other guests.</span></div>
+    <div class="warn-item"><i class="ti ti-smoking-no"></i><span><strong>No smoking</strong> inside rooms. Violation fee: <strong>$250</strong>.</span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-paw"></i> Pet Policy (Dogs & Cats)</div>
+    <div class="pet-grid">
+      <div class="pet-row"><span class="pr-label">First dog · stays under 30 nights</span><span class="pr-val">$30 / night</span></div>
+      <div class="pet-row"><span class="pr-label">Additional dog · stays under 30 nights</span><span class="pr-val">$15 / night</span></div>
+      <div class="pet-row"><span class="pr-label">First dog · stays 30+ nights</span><span class="pr-val">$15 / night</span></div>
+      <div class="pet-row"><span class="pr-label">Second dog · stays 30+ nights</span><span class="pr-val">$10 / night</span></div>
+    </div>
+    <div class="danger-note"><i class="ti ti-alert-triangle" style="font-size:16px;margin-top:1px;flex-shrink:0;"></i><span>Weight limit: <strong>50 lbs or under</strong> per pet.</span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-swimming"></i> Pools & Barbecue Grills</div>
+    <div class="pool-card">
+      <div class="p-name"><i class="ti ti-droplet"></i> Dolphin Pool</div>
+      <div class="p-desc">Main pool in front of the office. <strong>Grill 1</strong> is located right by this pool.</div>
+    </div>
+    <div class="pool-card">
+      <div class="p-name"><i class="ti ti-droplet"></i> Carlita Pool</div>
+      <div class="p-desc">Courtyard pool near the 300-room building (one-story). <strong>Grill 2</strong> is in the courtyard nearby.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-star"></i> Guest Amenities</div>
+    <div class="amenity-grid">
+      <div class="amenity-card">
+        <div class="a-title"><i class="ti ti-wash"></i> Coin Laundry</div>
+        <div class="a-item">Behind Room 108</div>
+        <div class="a-item">Follow path by bike shed</div>
+        <div class="a-item">Door is marked</div>
+      </div>
+      <div class="amenity-card">
+        <div class="a-title"><i class="ti ti-towel"></i> Pool Towels</div>
+        <div class="a-item">Station 1: Ice machine, Room 104</div>
+        <div class="a-item">Station 2: Red cabinet, Room 307</div>
+      </div>
+      <div class="amenity-card">
+        <div class="a-title"><i class="ti ti-bike"></i> Bicycles</div>
+        <div class="a-item">Complimentary · first come, first served</div>
+        <div class="a-item">ID &amp; signed waiver required</div>
+      </div>
+      <div class="amenity-card">
+        <div class="a-title"><i class="ti ti-umbrella"></i> Beach Gear</div>
+        <div class="a-item">Beach wagons · complimentary</div>
+        <div class="a-item">Beach chairs · complimentary</div>
+        <div class="a-item">Umbrellas · complimentary</div>
+        <div class="a-item">First come, first served</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-tools-kitchen-2"></i> Restaurants Nearby</div>
+    <div class="tabs">
+      <div class="tab active" onclick="showCat('seafood',this,'en')">🐟 Seafood</div>
+      <div class="tab" onclick="showCat('steak',this,'en')">🥩 Steakhouse</div>
+      <div class="tab" onclick="showCat('mexican',this,'en')">🌮 Mexican</div>
+      <div class="tab" onclick="showCat('italian',this,'en')">🍕 Italian</div>
+      <div class="tab" onclick="showCat('breakfast',this,'en')">🍳 Breakfast</div>
+      <div class="tab" onclick="showCat('casual',this,'en')">🍔 Casual</div>
+      <div class="tab" onclick="showCat('cafe',this,'en')">☕ Café</div>
+    </div>
+    <div class="rest-section active" id="en-seafood">
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">7 AM–1 AM daily</span><span class="badge badge-green">Very close!</span><span class="badge badge-pink">Breakfast too!</span></div><div class="rest-desc">Laid-back beach bar and grill right on Gulf Blvd. Fresh seafood, crab cake BLT, coconut shrimp, full bar. Also great for breakfast!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+      <div class="rest-card"><div class="rest-name">Shells Seafood ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Tue–Thu 4–9 PM · Fri–Sun 12–10 PM</span><span class="badge badge-amber">Closed Mon</span></div><div class="rest-desc">Decades-old local institution. Clam chowder, lobster bisque, shrimp pasta. A true local gem.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Shells+Seafood%2C+7081+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7081 Gulf Blvd · (727) 826-0729</a></div>
+      <div class="rest-card"><div class="rest-name">Snapper's Sea Grill ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Opens 4 PM daily</span><span class="badge badge-green">~1.5 mi</span></div><div class="rest-desc">Fresh Gulf seafood, grilled fish, scallops, steaks and wine. Tiki torches, outdoor seating. Stuffed grouper is a must!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Snapper%27s+Sea+Grill%2C+5895+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5895 Gulf Blvd · (727) 367-3550</a></div>
+      <div class="rest-card"><div class="rest-name">Buoy's Waterfront Bar & Grill ⭐ 4.3</div><div class="rest-meta"><span class="badge badge-blue">Until 10 PM</span><span class="badge badge-green">~1 mi · Walkable!</span></div><div class="rest-desc">Waterfront dining, fresh seafood, hand-cut fries, homemade sauces. Full bar and bay views.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Buoy%27s+Waterfront+Bar+%26+Grill%2C+677+75th+Ave%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 677 75th Ave · (727) 939-2369</a></div>
+      <div class="rest-card"><div class="rest-name">Crabby Bill's ⭐ 4.3</div><div class="rest-meta"><span class="badge badge-blue">11:30 AM–10 PM</span><span class="badge badge-green">~1.8 mi</span></div><div class="rest-desc">Classic Florida beach seafood — crab legs, fried and grilled fish. Family-friendly.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Crabby+Bill%27s%2C+5100+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5100 Gulf Blvd · (727) 360-8858</a></div>
+    </div>
+    <div class="rest-section" id="en-steak">
+      <div class="rest-card"><div class="rest-name">1200 Chophouse ⭐ 4.6</div><div class="rest-meta"><span class="badge badge-blue">5 PM–10 PM daily</span><span class="badge badge-amber">Fine dining</span></div><div class="rest-desc">Top-rated steakhouse. 10oz filet with Gorgonzola sauce is legendary. Small and intimate — arrive early, line forms before opening!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=1200+Chophouse%2C+5007+Gulf+Blvd%2C+St+Pete+Beach" target="_blank"><i class="ti ti-map-pin"></i> 5007 Gulf Blvd · (727) 367-1300</a></div>
+      <div class="rest-card"><div class="rest-name">Malio's Beach House</div><div class="rest-meta"><span class="badge badge-blue">4 PM–9 PM</span><span class="badge badge-green">~1.6 mi</span></div><div class="rest-desc">Signature steaks, filet tips, seafood plates and cocktails in a relaxed beachside setting.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=4945+Gulf+Blvd%2C+St+Pete+Beach" target="_blank"><i class="ti ti-map-pin"></i> 4945 Gulf Blvd · (727) 202-6992</a></div>
+      <div class="rest-card"><div class="rest-name">Snapper's Sea Grill ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Opens 4 PM daily</span></div><div class="rest-desc">Not just seafood — their ribeye and filet are excellent too. Great for steak lovers who also want seafood options.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Snapper%27s+Sea+Grill%2C+5895+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5895 Gulf Blvd · (727) 367-3550</a></div>
+    </div>
+    <div class="rest-section" id="en-mexican">
+      <div class="rest-card"><div class="rest-name">Playa Taco Cocina Y Tequileria ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">11 AM–12 AM daily</span><span class="badge badge-green">Beachfront!</span></div><div class="rest-desc">Beachfront tacos, fresh guacamole and tequila at TradeWinds Resort. Great cocktails and outdoor patio with beach views.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Playa+Taco%2C+5500+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5500 Gulf Blvd · (727) 367-6470</a></div>
+      <div class="rest-card"><div class="rest-name">Agave Restaurant ⭐ 4.0</div><div class="rest-meta"><span class="badge badge-blue">Mon–Thu 4–9 PM · Fri–Sat 12–9:45 PM</span><span class="badge badge-amber">Closed Sun</span></div><div class="rest-desc">Tacos, enchiladas, burritos and margaritas. Ask for the "wet burrito" — not on the menu but guests love it!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Agave+Restaurant%2C+6400+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6400 Gulf Blvd · (727) 367-3448</a></div>
+      <div class="rest-card"><div class="rest-name">Grand Hacienda ⭐ 4.2</div><div class="rest-meta"><span class="badge badge-blue">Opens 11 AM daily</span><span class="badge badge-green">~0.7 mi · Walkable</span></div><div class="rest-desc">Authentic Mexican — birria tacos, enchiladas, margaritas. Free chips and salsa. Lunch deal: 3 tacos + drink under $15!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Grand+Hacienda%2C+4393+Gulf+Blvd%2C+Saint+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 4393 Gulf Blvd · (727) 317-4971</a></div>
+    </div>
+    <div class="rest-section" id="en-italian">
+      <div class="rest-card"><div class="rest-name">Buona Ristorante ⭐ 4.7</div><div class="rest-meta"><span class="badge badge-blue">Opens 11:30 AM daily</span><span class="badge badge-green">~1.8 mi</span></div><div class="rest-desc">Highly rated Italian gem. Brussels sprouts, lobster ravioli, pasta rustica are outstanding. Patio overlooking a marina. Reserve for dinner!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Buona+Ristorante%2C+4705+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 4705 Gulf Blvd · (727) 360-7970</a></div>
+      <div class="rest-card"><div class="rest-name">La Dolce Vita Trattoria ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Mon–Thu 4–9 PM · Fri–Sun from 12:30 PM</span></div><div class="rest-desc">Cozy family-run Italian. The gnocchi is legendary — guests say it's the best they've ever had!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=La+Dolce+Vita+Trattoria+St+Pete+Beach%2C+7141+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7141 Gulf Blvd · (727) 202-8733</a></div>
+      <div class="rest-card"><div class="rest-name">Giuseppe's Pizzeria ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Opens 4 PM daily</span><span class="badge badge-green">Very close!</span></div><div class="rest-desc">Best pizza on the beach! Homemade dough, crispy thin crust. Baked ziti and stromboli also great. Delivery available.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Giuseppe%27s+Pizzeria%2C+6690+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6690 Gulf Blvd · (727) 360-7700</a></div>
+      <div class="rest-card"><div class="rest-name">Tuttorosso Restaurant & Pizzeria ⭐ 4.6</div><div class="rest-meta"><span class="badge badge-green">~3 mi</span><span class="badge badge-amber">Drive recommended</span></div><div class="rest-desc">Highly rated local Italian — pizza, pasta, subs and classic Italian comfort dishes. Casual and affordable.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Tuttorosso+Restaurant+%26+Pizzeria%2C+7863+Blind+Pass+Rd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7863 Blind Pass Rd · (727) 800-9864</a></div>
+      <div class="rest-card"><div class="rest-name">Carino's Northern Italian Cuisine ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-green">~3 mi</span><span class="badge badge-amber">Drive recommended</span></div><div class="rest-desc">Traditional Northern Italian — pasta, seafood, chicken, full bar. Family-friendly atmosphere.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Carino%27s+Northern+Italian%2C+9524+Blind+Pass+Rd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 9524 Blind Pass Rd · (727) 360-8502</a></div>
+    </div>
+    <div class="rest-section" id="en-breakfast">
+      <div class="rest-card"><div class="rest-name">The Copper Kettle ⭐ 4.9</div><div class="rest-meta"><span class="badge badge-blue">Mon–Sat 7 AM–2 PM · Sun 8 AM–2 PM</span><span class="badge badge-pink">Highest rated!</span></div><div class="rest-desc">Everything made from scratch — crab cake Benedict, egg skillets, sausage gravy, homemade biscuits. Beautiful coastal interior. Go early!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=The+Copper+Kettle%2C+7390+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7390 Gulf Blvd · (727) 258-4426</a></div>
+      <div class="rest-card"><div class="rest-name">La Croisette ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">7 AM–2 PM daily</span><span class="badge badge-green">Very popular!</span></div><div class="rest-desc">Beloved local breakfast spot. Homemade croissants, avocado Benny, French crepes, quiche. Homemade hollandaise. Expect a weekend wait — worth it!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=La+Croisette%2C+7401+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7401 Gulf Blvd · (727) 851-9845</a></div>
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Opens 7 AM Sat–Sun / 8 AM Mon–Fri</span><span class="badge badge-green">Very close!</span></div><div class="rest-desc">Casual breakfast or brunch with a beach vibe. Full menu, fast service, right on Gulf Blvd.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+      <div class="rest-card"><div class="rest-name">Waffle House ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Open 24 hours</span><span class="badge badge-green">Always open!</span></div><div class="rest-desc">Classic American diner open anytime. Waffles, hash browns, eggs and more. Fast, friendly and affordable.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Waffle+House%2C+7070+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7070 Gulf Blvd · (727) 360-6959</a></div>
+    </div>
+    <div class="rest-section" id="en-casual">
+      <div class="rest-card"><div class="rest-name">Paradise Grille ⭐ 4.0</div><div class="rest-meta"><span class="badge badge-green">~0.9 mi · Walkable</span><span class="badge badge-pink">Sunset bell ritual!</span></div><div class="rest-desc">Walk-up counter service on the sand at Upham Beach. Burgers, wings, drinks and sunset views. Don't miss the daily sunset bell-ringing tradition!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Paradise+Grille%2C+6850+Beach+Plz%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6850 Beach Plz · (727) 560-5399</a></div>
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">7 AM–1 AM daily</span><span class="badge badge-green">Very close!</span></div><div class="rest-desc">Laid-back beach bar and grill, great for casual lunch or dinner. Seafood, burgers, full bar.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+    </div>
+    <div class="rest-section" id="en-cafe">
+      <div class="rest-card"><div class="rest-name">Point Chaud Coffee & Crêpes ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">8 AM–3 PM daily</span><span class="badge badge-green">Steps away!</span></div><div class="rest-desc">French-inspired café at 6805 Gulf Blvd — practically next door! Exceptional espresso and savory or sweet crepes. WiFi available.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Point+Chaud+Coffee%2C+6805+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6805 Gulf Blvd · (727) 967-2164</a></div>
+      <div class="rest-card"><div class="rest-name">Grove Surf + Coffee ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">Mon–Thu 8–5 PM · Fri–Sat 8–6 PM</span></div><div class="rest-desc">Cool surf shop café. Nitro cold brew, creative lattes, pastries. Also sells quality surf and beach gear.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Grove+Surf+%2B+Coffee%2C+7370+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7370 Gulf Blvd · (727) 289-3634</a></div>
+      <div class="rest-card"><div class="rest-name">La Casa del Pane — Italian Bakery & Café</div><div class="rest-meta"><span class="badge badge-blue">Tue–Fri 8–3 · Sat 8–5 · Sun 8–2 · Closed Mon</span></div><div class="rest-desc">Authentic Italian bakery. Espresso, cappuccinos, cannoli, fresh-baked bread and Italian sandwiches.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=7110+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7110 Gulf Blvd · (727) 367-8322</a></div>
+      <div class="rest-card"><div class="rest-name">Caribou Coffee ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">6 AM–5 PM daily</span><span class="badge badge-green">Opens earliest!</span></div><div class="rest-desc">Opens at 6 AM! Great lattes, coolers, blueberry croissants and flatbreads. Fast and friendly staff.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Caribou+Coffee%2C+5201+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5201 Gulf Blvd · (727) 705-3256</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ESPAÑOL -->
+<div id="es" style="display:none">
+  <div class="wifi-box">
+    <i class="ti ti-wifi wifi-icon"></i>
+    <div>
+      <div class="wifi-label">Red WiFi</div>
+      <div class="wifi-name">St. Pete Beach Suite</div>
+      <div class="wifi-pass">Contraseña: <span>stpete01</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-clock"></i> Check-in y Check-out</div>
+    <div class="info-grid">
+      <div class="info-card"><div class="label">Check-in</div><div class="value">4:00 PM</div><div class="sub">Anticipado antes de la 1 PM: $75 (sujeto a disponibilidad)</div></div>
+      <div class="info-card"><div class="label">Check-out</div><div class="value">11:00 AM</div><div class="sub">Tardío después de las 12 PM: $75 hasta las 4 PM (sujeto a disponibilidad)</div></div>
+    </div>
+    <div class="note">Los cargos pueden variar durante temporada alta y días festivos.</div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-car"></i> Política de Estacionamiento</div>
+    <div class="park-grid">
+      <div class="park-item"><span class="park-label">Reservación estándar (1 vehículo)</span><span class="park-val">Gratis</span></div>
+      <div class="park-item"><span class="park-label">Vehículos adicionales</span><span class="park-val">$25 / noche</span></div>
+      <div class="park-item"><span class="park-label">Vehículos adicionales — fines de semana ocupados</span><span class="park-val">$40 / noche</span></div>
+      <div class="park-item"><span class="park-label">Beach House (hasta 2 vehículos)</span><span class="park-val">Gratis</span></div>
+    </div>
+    <div class="warn-note">Las tarifas de fin de semana están sujetas a cambios. Confirme al hacer check-in.</div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-key"></i> Llaves</div>
+    <div class="rule-item"><i class="ti ti-alert-circle"></i><span>Cargo por llave perdida: <strong>$40</strong></span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-moon"></i> Horas de Silencio y Fumado</div>
+    <div class="rule-item"><i class="ti ti-volume-off"></i><span>Horas de silencio: <strong>10:00 PM – 7:00 AM</strong> todos los días. Por favor respete a los demás huéspedes.</span></div>
+    <div class="warn-item"><i class="ti ti-smoking-no"></i><span><strong>Prohibido fumar</strong> dentro de las habitaciones. Multa por violación: <strong>$250</strong>.</span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-paw"></i> Política de Mascotas (Perros y Gatos)</div>
+    <div class="pet-grid">
+      <div class="pet-row"><span class="pr-label">Primer perro · estadías menos de 30 noches</span><span class="pr-val">$30 / noche</span></div>
+      <div class="pet-row"><span class="pr-label">Perro adicional · estadías menos de 30 noches</span><span class="pr-val">$15 / noche</span></div>
+      <div class="pet-row"><span class="pr-label">Primer perro · estadías de 30+ noches</span><span class="pr-val">$15 / noche</span></div>
+      <div class="pet-row"><span class="pr-label">Segundo perro · estadías de 30+ noches</span><span class="pr-val">$10 / noche</span></div>
+    </div>
+    <div class="danger-note"><i class="ti ti-alert-triangle" style="font-size:16px;margin-top:1px;flex-shrink:0;"></i><span>Límite de peso: <strong>50 libras o menos</strong> por mascota.</span></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-swimming"></i> Piscinas y Parrillas</div>
+    <div class="pool-card"><div class="p-name"><i class="ti ti-droplet"></i> Piscina Dolphin</div><div class="p-desc">Piscina principal frente a la oficina. La <strong>Parrilla 1</strong> está junto a esta piscina.</div></div>
+    <div class="pool-card"><div class="p-name"><i class="ti ti-droplet"></i> Piscina Carlita</div><div class="p-desc">Piscina en el patio cerca del edificio de 300 habitaciones (un piso). La <strong>Parrilla 2</strong> está en el patio cercano.</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-star"></i> Amenidades para Huéspedes</div>
+    <div class="amenity-grid">
+      <div class="amenity-card"><div class="a-title"><i class="ti ti-wash"></i> Lavandería</div><div class="a-item">Detrás de la Habitación 108</div><div class="a-item">Siga el camino junto al cobertizo de bicicletas</div><div class="a-item">Puerta identificada</div></div>
+      <div class="amenity-card"><div class="a-title"><i class="ti ti-towel"></i> Toallas de Piscina</div><div class="a-item">Estación 1: Máquina de hielo, Hab. 104</div><div class="a-item">Estación 2: Gabinete rojo, Hab. 307</div></div>
+      <div class="amenity-card"><div class="a-title"><i class="ti ti-bike"></i> Bicicletas</div><div class="a-item">Gratuitas · por orden de llegada</div><div class="a-item">Se requiere ID y firma de exención</div></div>
+      <div class="amenity-card"><div class="a-title"><i class="ti ti-umbrella"></i> Equipo de Playa</div><div class="a-item">Carros de playa · gratuitos</div><div class="a-item">Sillas de playa · gratuitas</div><div class="a-item">Sombrillas · gratuitas</div><div class="a-item">Por orden de llegada</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-tools-kitchen-2"></i> Restaurantes Cercanos</div>
+    <div class="tabs">
+      <div class="tab active" onclick="showCat('seafood',this,'es')">🐟 Mariscos</div>
+      <div class="tab" onclick="showCat('steak',this,'es')">🥩 Carnes</div>
+      <div class="tab" onclick="showCat('mexican',this,'es')">🌮 Mexicano</div>
+      <div class="tab" onclick="showCat('italian',this,'es')">🍕 Italiano</div>
+      <div class="tab" onclick="showCat('breakfast',this,'es')">🍳 Desayuno</div>
+      <div class="tab" onclick="showCat('casual',this,'es')">🍔 Casual</div>
+      <div class="tab" onclick="showCat('cafe',this,'es')">☕ Café</div>
+    </div>
+    <div class="rest-section active" id="es-seafood">
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">7 AM–1 AM diario</span><span class="badge badge-green">¡Muy cerca!</span></div><div class="rest-desc">Bar y parrilla de playa en Gulf Blvd. Mariscos frescos, crab cake BLT, camarones de coco, bar completo. También ideal para desayunar.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+      <div class="rest-card"><div class="rest-name">Shells Seafood ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Mar–Jue 4–9 PM · Vie–Dom 12–10 PM</span><span class="badge badge-amber">Cerrado lunes</span></div><div class="rest-desc">Institución local con décadas de historia. Chowder de almejas, bisque de langosta, pasta con camarones.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Shells+Seafood%2C+7081+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7081 Gulf Blvd · (727) 826-0729</a></div>
+      <div class="rest-card"><div class="rest-name">Snapper's Sea Grill ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Abre 4 PM diario</span><span class="badge badge-green">~1.5 mi</span></div><div class="rest-desc">Mariscos frescos del Golfo, pescado a la parrilla, bistecs y vino. Antorchas tiki y terraza exterior.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Snapper%27s+Sea+Grill%2C+5895+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5895 Gulf Blvd · (727) 367-3550</a></div>
+      <div class="rest-card"><div class="rest-name">Buoy's Waterfront Bar & Grill ⭐ 4.3</div><div class="rest-meta"><span class="badge badge-blue">Hasta 10 PM</span><span class="badge badge-green">~1 mi · ¡Caminable!</span></div><div class="rest-desc">Restaurante frente al mar, mariscos frescos, salsas caseras, bar completo y vistas a la bahía.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Buoy%27s+Waterfront+Bar+%26+Grill%2C+677+75th+Ave%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 677 75th Ave · (727) 939-2369</a></div>
+      <div class="rest-card"><div class="rest-name">Crabby Bill's ⭐ 4.3</div><div class="rest-meta"><span class="badge badge-blue">11:30 AM–10 PM</span><span class="badge badge-green">~1.8 mi</span></div><div class="rest-desc">Mariscos clásicos de Florida — patas de cangrejo, pescado frito y a la parrilla. Ambiente familiar.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Crabby+Bill%27s%2C+5100+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5100 Gulf Blvd · (727) 360-8858</a></div>
+    </div>
+    <div class="rest-section" id="es-steak">
+      <div class="rest-card"><div class="rest-name">1200 Chophouse ⭐ 4.6</div><div class="rest-meta"><span class="badge badge-blue">5 PM–10 PM diario</span><span class="badge badge-amber">Cena especial</span></div><div class="rest-desc">El mejor restaurante de carnes. Filete de 10 oz con salsa Gorgonzola es legendario. ¡Llega temprano, hay fila antes de abrir!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=1200+Chophouse%2C+5007+Gulf+Blvd%2C+St+Pete+Beach" target="_blank"><i class="ti ti-map-pin"></i> 5007 Gulf Blvd · (727) 367-1300</a></div>
+      <div class="rest-card"><div class="rest-name">Malio's Beach House</div><div class="rest-meta"><span class="badge badge-blue">4 PM–9 PM</span><span class="badge badge-green">~1.6 mi</span></div><div class="rest-desc">Bistecs exclusivos, puntas de filete, mariscos y cócteles frente a la playa.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=4945+Gulf+Blvd%2C+St+Pete+Beach" target="_blank"><i class="ti ti-map-pin"></i> 4945 Gulf Blvd · (727) 202-6992</a></div>
+      <div class="rest-card"><div class="rest-name">Snapper's Sea Grill ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Abre 4 PM diario</span></div><div class="rest-desc">No solo mariscos — su ribeye y filete también son excelentes. Perfecto para quien quiere carne y mariscos.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Snapper%27s+Sea+Grill%2C+5895+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5895 Gulf Blvd · (727) 367-3550</a></div>
+    </div>
+    <div class="rest-section" id="es-mexican">
+      <div class="rest-card"><div class="rest-name">Playa Taco Cocina Y Tequileria ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">11 AM–12 AM diario</span><span class="badge badge-green">¡Frente a la playa!</span></div><div class="rest-desc">Tacos frente al mar, guacamole fresco y tequila. Cócteles excelentes, terraza con vistas al mar.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Playa+Taco%2C+5500+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5500 Gulf Blvd · (727) 367-6470</a></div>
+      <div class="rest-card"><div class="rest-name">Agave Restaurant ⭐ 4.0</div><div class="rest-meta"><span class="badge badge-blue">Lun–Jue 4–9 PM · Vie–Sáb 12–9:45 PM</span><span class="badge badge-amber">Cerrado domingo</span></div><div class="rest-desc">Tacos, enchiladas, burritos y margaritas. ¡Pide el burrito "wet" — no está en el menú pero todos lo adoran!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Agave+Restaurant%2C+6400+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6400 Gulf Blvd · (727) 367-3448</a></div>
+      <div class="rest-card"><div class="rest-name">Grand Hacienda ⭐ 4.2</div><div class="rest-meta"><span class="badge badge-blue">Abre 11 AM diario</span><span class="badge badge-green">~0.7 mi · Caminable</span></div><div class="rest-desc">Auténtico mexicano — tacos de birria, enchiladas, margaritas. Chips y salsa gratis. ¡3 tacos + bebida por menos de $15!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Grand+Hacienda%2C+4393+Gulf+Blvd%2C+Saint+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 4393 Gulf Blvd · (727) 317-4971</a></div>
+    </div>
+    <div class="rest-section" id="es-italian">
+      <div class="rest-card"><div class="rest-name">Buona Ristorante ⭐ 4.7</div><div class="rest-meta"><span class="badge badge-blue">Abre 11:30 AM diario</span><span class="badge badge-green">~1.8 mi</span></div><div class="rest-desc">Italiano muy bien valorado. Ravioli de langosta y pasta rustica excepcionales. ¡Reserva para cenar!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Buona+Ristorante%2C+4705+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 4705 Gulf Blvd · (727) 360-7970</a></div>
+      <div class="rest-card"><div class="rest-name">La Dolce Vita Trattoria ⭐ 4.5</div><div class="rest-meta"><span class="badge badge-blue">Lun–Jue 4–9 PM · Vie–Dom desde 12:30 PM</span></div><div class="rest-desc">Italiano familiar y acogedor. Los ñoquis son legendarios — ¡los clientes dicen que son los mejores que han probado!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=La+Dolce+Vita+Trattoria+St+Pete+Beach%2C+7141+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7141 Gulf Blvd · (727) 202-8733</a></div>
+      <div class="rest-card"><div class="rest-name">Giuseppe's Pizzeria ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Abre 4 PM diario</span><span class="badge badge-green">¡Muy cerca!</span></div><div class="rest-desc">¡La mejor pizza de la playa! Masa casera, corteza fina y crujiente. Ziti al horno y stromboli también excelentes.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Giuseppe%27s+Pizzeria%2C+6690+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6690 Gulf Blvd · (727) 360-7700</a></div>
+      <div class="rest-card"><div class="rest-name">Tuttorosso Restaurant & Pizzeria ⭐ 4.6</div><div class="rest-meta"><span class="badge badge-green">~3 mi</span><span class="badge badge-amber">Ir en auto</span></div><div class="rest-desc">Pizza, pasta, subs y platos italianos clásicos. Muy bien valorado, casual y económico.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Tuttorosso+Restaurant+%26+Pizzeria%2C+7863+Blind+Pass+Rd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7863 Blind Pass Rd · (727) 800-9864</a></div>
+    </div>
+    <div class="rest-section" id="es-breakfast">
+      <div class="rest-card"><div class="rest-name">The Copper Kettle ⭐ 4.9</div><div class="rest-meta"><span class="badge badge-blue">Lun–Sáb 7–2 PM · Dom 8–2 PM</span><span class="badge badge-pink">¡El mejor valorado!</span></div><div class="rest-desc">Todo hecho desde cero — Benny de crab cake, skillets de huevo, bizcochos caseros. ¡Llega temprano!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=The+Copper+Kettle%2C+7390+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7390 Gulf Blvd · (727) 258-4426</a></div>
+      <div class="rest-card"><div class="rest-name">La Croisette ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">7 AM–2 PM diario</span><span class="badge badge-green">¡Muy popular!</span></div><div class="rest-desc">Croissants caseros, Benny de aguacate, crepes francesas, quiche. Salsa holandesa casera. Vale la espera los fines de semana.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=La+Croisette%2C+7401+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7401 Gulf Blvd · (727) 851-9845</a></div>
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Abre 7 AM Sáb–Dom / 8 AM Lun–Vie</span><span class="badge badge-green">¡Muy cerca!</span></div><div class="rest-desc">Desayuno casual con ambiente de playa. Menú completo, servicio rápido en Gulf Blvd.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+      <div class="rest-card"><div class="rest-name">Waffle House ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">Abierto 24 horas</span><span class="badge badge-green">¡Siempre abierto!</span></div><div class="rest-desc">Desayuno americano clásico, abierto a cualquier hora. Waffles, hash browns, huevos y más. Rápido y económico.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Waffle+House%2C+7070+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7070 Gulf Blvd · (727) 360-6959</a></div>
+    </div>
+    <div class="rest-section" id="es-casual">
+      <div class="rest-card"><div class="rest-name">Paradise Grille ⭐ 4.0</div><div class="rest-meta"><span class="badge badge-green">~0.9 mi · Caminable</span><span class="badge badge-pink">¡Ritual del atardecer!</span></div><div class="rest-desc">Servicio casual en la arena en Upham Beach. Hamburguesas, alitas, bebidas y vistas al atardecer. ¡No se pierda el toque de campana al atardecer!</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Paradise+Grille%2C+6850+Beach+Plz%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6850 Beach Plz · (727) 560-5399</a></div>
+      <div class="rest-card"><div class="rest-name">Rick's Reef ⭐ 4.4</div><div class="rest-meta"><span class="badge badge-blue">7 AM–1 AM diario</span><span class="badge badge-green">¡Muy cerca!</span></div><div class="rest-desc">Bar y parrilla de playa relajado, perfecto para almuerzo o cena informal.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Rick%27s+Reef%2C+6712+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6712 Gulf Blvd · (727) 826-0752</a></div>
+    </div>
+    <div class="rest-section" id="es-cafe">
+      <div class="rest-card"><div class="rest-name">Point Chaud Coffee & Crêpes ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">8 AM–3 PM diario</span><span class="badge badge-green">¡A pasos del hotel!</span></div><div class="rest-desc">Café de inspiración francesa en 6805 Gulf Blvd — ¡prácticamente al lado! Espresso excepcional, crepes dulces y saladas. WiFi disponible.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Point+Chaud+Coffee%2C+6805+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 6805 Gulf Blvd · (727) 967-2164</a></div>
+      <div class="rest-card"><div class="rest-name">Grove Surf + Coffee ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">Lun–Jue 8–5 PM · Vie–Sáb 8–6 PM</span></div><div class="rest-desc">Café en tienda de surf. Cold brew nitro, lattes creativos, pasteles. También vende equipo de playa.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Grove+Surf+%2B+Coffee%2C+7370+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7370 Gulf Blvd · (727) 289-3634</a></div>
+      <div class="rest-card"><div class="rest-name">La Casa del Pane — Panadería & Café Italiano</div><div class="rest-meta"><span class="badge badge-blue">Mar–Vie 8–3 · Sáb 8–5 · Dom 8–2 · Cerrado lunes</span></div><div class="rest-desc">Panadería italiana auténtica. Espresso, capuchinos, cannoli, pan fresco y sándwiches italianos.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=7110+Gulf+Blvd%2C+St.+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 7110 Gulf Blvd · (727) 367-8322</a></div>
+      <div class="rest-card"><div class="rest-name">Caribou Coffee ⭐ 4.8</div><div class="rest-meta"><span class="badge badge-blue">6 AM–5 PM diario</span><span class="badge badge-green">¡Abre más temprano!</span></div><div class="rest-desc">¡Abre a las 6 AM! Lattes, bebidas frías, croissants y flatbreads. Personal rápido y amable.</div><a class="rest-link" href="https://www.google.com/maps/dir/?api=1&destination=Caribou+Coffee%2C+5201+Gulf+Blvd%2C+St+Pete+Beach%2C+FL+33706" target="_blank"><i class="ti ti-map-pin"></i> 5201 Gulf Blvd · (727) 705-3256</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function setLang(lang) {
+  document.getElementById('en').style.display = lang === 'en' ? 'block' : 'none';
+  document.getElementById('es').style.display = lang === 'es' ? 'block' : 'none';
+  document.querySelectorAll('.lang-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && lang === 'en') || (i === 1 && lang === 'es'));
+  });
+}
+function showCat(id, el, lang) {
+  document.querySelectorAll('#' + lang + ' .rest-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(lang + '-' + id).classList.add('active');
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
